@@ -5,11 +5,12 @@ const screenController = () => {
   const cityNameElement = document.getElementById("city");
   const tempElement = document.getElementById("temp");
   const feelsLikeTempElement = document.getElementById("feels-like-temp");
-  const changeUnitElement = document.getElementById("change-unit");
+  const toggleElement = document.getElementById("toggle-button");
   const humidityElement = document.getElementById("humidity");
   const conditionElement = document.getElementById("condition");
   const conditionIconElement = document.getElementById("condition-icon");
   const loadingElement = document.getElementById("loading");
+  const errorElement = document.getElementById("error");
 
   // function to clear previous data
   function clearDisplay() {
@@ -19,6 +20,7 @@ const screenController = () => {
     humidityElement.textContent = "";
     conditionElement.textContent = "";
     conditionIconElement.textContent = "";
+    errorElement.textContent = "";
   }
 
   //renderer
@@ -42,10 +44,16 @@ const screenController = () => {
     loadingElement.classList.toggle("hidden", !isLoading);
   };
 
+  //show error message
+  const showError = (error) => {
+    errorElement.textContent = error.message;
+  };
+
   return {
     clearDisplay,
     renderWeather,
     toggleLoading,
+    showError,
   };
 };
 export default screenController;

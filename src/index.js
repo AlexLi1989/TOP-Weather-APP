@@ -1,11 +1,44 @@
 // import modules, initialize and handle event listeners
 
 import { fetchWeather, fetchWeatherGiphy } from "./components/api.js";
-import { processWeatherData } from "./components/dataController.js";
-//testing
-async function testData() {
-  const data = await fetchWeather("paris");
-  console.log("這是完整的資料物件：", data);
-}
+import processWeatherData from "./components/dataController.js";
+import screenController from "./components/screenController.js";
 
-testData();
+// initialize the screen controller and unit
+const screen = screenController();
+let currentUnit = "C";
+let cachedWeatherData = null; // cache the last fetched weather data
+
+//form submit handler
+const form = document.getElementById("weather-form");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const locationInput = document.getElementById("location-input").value.trim();
+  screen.clearDisplay();
+  screen.toggleLoading(true);
+  try {
+    const rawData = await fetchWeather(locationInput, currentUnit);
+    const data = processWeatherData(rawData);
+    cachedWeatherData = data; // cache the fetched weather data
+    screen.renderWeather(cachedWeatherData, currentUnit);
+  } catch (error) {
+    screen.showError(error); // show error message
+  } finally {
+    screen.toggleLoading(false);
+  }
+});
+
+//toggle button for unit change
+const toggleButton = document.getElementById("toggle-button");
+toggleButton.addEventListener("click", () => {
+  if (currentUnit === "C") {
+    currentUnit = "F";
+  } else {
+    currentUnit = "C";
+  }
+  if (cachedWeatherData) {
+    screen.renderWeather(cachedWeatherData, currentUnit);
+  } else {
+    return;
+  } // do nothing if no cached data is available
+});
