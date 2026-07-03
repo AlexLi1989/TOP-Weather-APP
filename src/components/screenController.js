@@ -1,0 +1,51 @@
+//screen controller for rendering all DOM related elements
+
+const screenController = () => {
+  //DOM elements
+  const cityNameElement = document.getElementById("city");
+  const tempElement = document.getElementById("temp");
+  const feelsLikeTempElement = document.getElementById("feels-like-temp");
+  const changeUnitElement = document.getElementById("change-unit");
+  const humidityElement = document.getElementById("humidity");
+  const conditionElement = document.getElementById("condition");
+  const conditionIconElement = document.getElementById("condition-icon");
+  const loadingElement = document.getElementById("loading");
+
+  // function to clear previous data
+  function clearDisplay() {
+    cityNameElement.textContent = "";
+    tempElement.textContent = "";
+    feelsLikeTempElement.textContent = "";
+    humidityElement.textContent = "";
+    conditionElement.textContent = "";
+    conditionIconElement.textContent = "";
+  }
+
+  //renderer
+  const renderWeather = (data, unit) => {
+    //render new data
+    cityNameElement.textContent = data.resolvedAddress;
+    tempElement.textContent =
+      unit === "C"
+        ? `${data.temp}°${unit}`
+        : `${data.tempInFahrenheit}°${unit}`;
+    feelsLikeTempElement.textContent =
+      unit === "C"
+        ? `${data.feelsLikeTemp}°${unit}`
+        : `${data.feelsLikeTempInFahrenheit}°${unit}`;
+    humidityElement.textContent = `${data.humidity}%`;
+    conditionElement.textContent = data.condition;
+  };
+
+  //toggler loading state
+  const toggleLoading = (isLoading) => {
+    loadingElement.classList.toggle("hidden", !isLoading);
+  };
+
+  return {
+    clearDisplay,
+    renderWeather,
+    toggleLoading,
+  };
+};
+export default screenController;
