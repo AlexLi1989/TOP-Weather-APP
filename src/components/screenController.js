@@ -19,9 +19,9 @@ const screenController = () => {
     feelsLikeTempElement.textContent = "";
     humidityElement.textContent = "";
     conditionElement.textContent = "";
-    conditionIconElement.textContent = "";
     errorElement.textContent = "";
     gifElement.src = ""; //clear gif
+    gifElement.classList.add("hidden");
   }
 
   //renderer
@@ -51,7 +51,10 @@ const screenController = () => {
   };
 
   //render gif
-  const renderGif = (url) => (gifElement.src = url);
+  const renderGif = (url) => {
+    gifElement.src = url;
+    gifElement.classList.remove("hidden");
+  };
 
   return {
     clearDisplay,

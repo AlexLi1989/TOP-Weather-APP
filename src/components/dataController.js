@@ -6,9 +6,9 @@ const processWeatherData = (rawData) => {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
   const temp = rawData.currentConditions.temp;
-  const tempInFahrenheit = (temp * 9) / 5 + 32;
+  const tempInFahrenheit = ((temp * 9) / 5 + 32).toFixed(1);
   const feelsLikeTemp = rawData.currentConditions.feelslike;
-  const feelsLikeTempInFahrenheit = (feelsLikeTemp * 9) / 5 + 32;
+  const feelsLikeTempInFahrenheit = ((feelsLikeTemp * 9) / 5 + 32).toFixed(1);
   const humidity = rawData.currentConditions.humidity;
   const condition = rawData.currentConditions.conditions;
   const conditionIcon = rawData.currentConditions.icon;

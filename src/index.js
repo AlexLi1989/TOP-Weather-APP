@@ -1,5 +1,5 @@
 // import modules, initialize and handle event listeners
-
+import "./styles.css";
 import { fetchWeather, fetchWeatherGiphy } from "./components/api.js";
 import processWeatherData from "./components/dataController.js";
 import screenController from "./components/screenController.js";
