@@ -3,6 +3,7 @@
 import { fetchWeather, fetchWeatherGiphy } from "./components/api.js";
 import processWeatherData from "./components/dataController.js";
 import screenController from "./components/screenController.js";
+import defaultWeatherImg from "./assets/default-weather.jpg";
 
 // initialize the screen controller and unit
 const screen = screenController();
@@ -21,6 +22,14 @@ form.addEventListener("submit", async (event) => {
     const data = processWeatherData(rawData);
     cachedWeatherData = data; // cache the fetched weather data
     screen.renderWeather(cachedWeatherData, currentUnit);
+    const gifRawData = await fetchWeatherGiphy(cachedWeatherData.condition);
+    const gifUrl = gifRawData?.data?.images?.original?.url;
+    if (gifUrl) {
+      screen.renderGif(gifUrl);
+    } // render gif if available
+    else {
+      screen.renderGif(defaultWeatherImg); // render default gif if no gif is available
+    }
   } catch (error) {
     screen.showError(error); // show error message
   } finally {

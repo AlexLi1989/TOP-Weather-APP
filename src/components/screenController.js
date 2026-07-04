@@ -8,9 +8,9 @@ const screenController = () => {
   const toggleElement = document.getElementById("toggle-button");
   const humidityElement = document.getElementById("humidity");
   const conditionElement = document.getElementById("condition");
-  const conditionIconElement = document.getElementById("condition-icon");
   const loadingElement = document.getElementById("loading");
   const errorElement = document.getElementById("error");
+  const gifElement = document.getElementById("condition-gif");
 
   // function to clear previous data
   function clearDisplay() {
@@ -21,6 +21,7 @@ const screenController = () => {
     conditionElement.textContent = "";
     conditionIconElement.textContent = "";
     errorElement.textContent = "";
+    gifElement.src = ""; //clear gif
   }
 
   //renderer
@@ -49,11 +50,15 @@ const screenController = () => {
     errorElement.textContent = error.message;
   };
 
+  //render gif
+  const renderGif = (url) => (gifElement.src = url);
+
   return {
     clearDisplay,
     renderWeather,
     toggleLoading,
     showError,
+    renderGif,
   };
 };
 export default screenController;
